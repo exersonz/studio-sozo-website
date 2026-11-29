@@ -1,4 +1,3 @@
-import os
 from flask import Flask, render_template
 
 app = Flask(
@@ -12,16 +11,17 @@ VOLUNTEER_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf_tyEvDfEuydYH_9
 INSTAGRAM_HANDLE = "studiosozo_mv"
 CONTACT_EMAIL = "studiosozo.mv@gmail.com"
 
-WORKS_DIR = os.path.join(app.static_folder, "images", "works")
-IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif")
-
 def get_works():
-    """Every image dropped into static/images/works/ becomes a slide."""
-    if not os.path.isdir(WORKS_DIR):
-        return []
-    files = sorted(f for f in os.listdir(WORKS_DIR) if f.lower().endswith(IMAGE_EXTS))
-    return [f"images/works/{f}" for f in files]
-
+    return [
+        "images/works/1.png",
+        "images/works/2.png",
+        "images/works/3.png",
+        "images/works/4.png",
+        "images/works/5.png",
+        "images/works/6.png",
+        "images/works/7.png",
+        "images/works/8.png",
+    ]
 
 @app.context_processor
 def site_info():
