@@ -13,16 +13,13 @@
 
 <section class="works">
     <h2>Previous work</h2>
-    {% if works %}
     <div class="commission-gallery">
         {% for w in works %}
-        <a class="commission-card" href="{{ url_for('static', filename=w) }}" target="_blank" rel="noopener" aria-label="View commission {{ loop.index }} at full size">
+        <a class="commission-card" href="{{ url_for('static', filename=w) }}" target="_blank" rel="noopener"
+            aria-label="View commission {{ loop.index }} at full size">
             <img src="{{ url_for('static', filename=w) }}" alt="Studio Sozo commission {{ loop.index }}" loading="lazy">
         </a>
         {% endfor %}
     </div>
-    {% else %}
-    <p class="empty">Our previous commissions are coming soon!</p>
-    {% endif %}
 </section>
 {% endblock %}
